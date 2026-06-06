@@ -1,0 +1,37 @@
+name: 'reposcore'
+description: 'Grade your repo on docs, tests, CI, security, and dependencies'
+author: 'Your Name'
+
+branding:
+  icon: 'activity'
+  color: 'green'
+
+inputs:
+  dir:
+    description: 'Directory to score (default: repo root)'
+    required: false
+    default: '.'
+  fail-under:
+    description: 'Fail if score is below this number (0-100)'
+    required: false
+    default: '0'
+  post-comment:
+    description: 'Post score as a PR comment (requires GITHUB_TOKEN)'
+    required: false
+    default: 'false'
+  token:
+    description: 'GitHub token for posting PR comments'
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  score:
+    description: 'Numeric score (0-100)'
+  grade:
+    description: 'Letter grade (A+ through F)'
+  json:
+    description: 'Full JSON report'
+
+runs:
+  using: 'node20'
+  main: 'action/index.js'
